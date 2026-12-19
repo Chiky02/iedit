@@ -1,112 +1,209 @@
-import { Navbar } from '@/components/Navbar';
-import { NewsFilters } from '@/components/NewsFilters';
-import { NewsPagination } from '@/components/NewsPagination';
-import { NewsList } from '@/components/NewsList';
-import { getNewsCategories, getPublicNews } from './actions';
+import Link from 'next/link';
+import { FeaturedProducts } from '@/components/landing/FeaturedProducts';
+import { SiteFooter } from '@/components/landing/SiteFooter';
+import { SiteHeader } from '@/components/landing/SiteHeader';
+import { mapCatalogProduct } from '@/lib/catalog';
+import { prisma } from '@/lib/prisma';
+import { getSettingsMap, setting, whatsappUrl } from '@/lib/settings';
 
-interface SearchParams {
-  page?: string | string[];
-  categoria?: string | string[];
-  tipo?: string | string[];
-  from?: string | string[];
-  to?: string | string[];
-  sort?: string | string[];
-}
+export const dynamic = 'force-dynamic';
 
-function normalizeSearchParam(value: string | string[] | undefined) {
-  if (!value) return undefined;
-  return Array.isArray(value) ? value[0] : value;
-}
+export default async function HomePage() {
+  const settings = await getSettingsMap();
+  const products = await prisma.product.findMany({
+    where: { visible: true },
+    include: { category: true },
+    orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+  });
 
-export default async function Home({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const params = await searchParams;
-  const page = Number(normalizeSearchParam(params.page)) || 1;
-  const categoria = normalizeSearchParam(params.categoria);
-  const tipo = normalizeSearchParam(params.tipo);
-  const from = normalizeSearchParam(params.from);
-  const to = normalizeSearchParam(params.to);
-  const sort = (normalizeSearchParam(params.sort) as 'asc' | 'desc' | undefined) || 'desc';
-
-  const [newsDataEventos, newsDataOtros, categories] = await Promise.all([
-    getPublicNews({ page, categoria, tipo: 'EVENTO', from, to, sort }),
-    getPublicNews({ page, categoria, tipo: 'OTRO', from, to, sort }),
-    getNewsCategories(),
-  ]);
-
-  if ('error' in newsDataEventos && 'error' in newsDataOtros) {
-    return (
-      <div className="min-h-screen bg-[#faf7e4] text-slate-900">
-        <Navbar />
-        <main className="max-w-7xl mx-auto px-4 py-6">
-          <section className="rounded-2xl border border-[#e2d98f] bg-white p-8">
-            <h1 className="text-2xl font-bold">Noticias y Eventos</h1>
-            <p className="mt-2 text-slate-600">Error al cargar contenido.</p>
-          </section>
-        </main>
-      </div>
-    );
-  }
+  const brandName = setting(settings, 'brandName');
+  const phoneDisplay = setting(settings, 'phoneDisplay');
+  const wa = whatsappUrl(setting(settings, 'phone'), setting(settings, 'whatsappMessage'));
+  const mapped = products.map(mapCatalogProduct);
+  const featured = mapped.filter((product) => product.destacado).slice(0, 4);
+  const homeProducts = featured.length > 0 ? featured : mapped.slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-[#faf7e4] text-slate-900 font-sans">
-      <Navbar />
-      
-      <main className="max-w-7xl mx-auto px-4 py-6">
-        {/* CONTENEDOR ÚNICO: 
-          Aquí agrupamos todo para que no haya espacios entre componentes.
-          Usamos overflow-hidden y un solo borde exterior.
-        */}
-        <div className="flex flex-col border border-[#e2d98f] bg-white/95 rounded-[24px] overflow-hidden shadow-sm">
-          
-          {/* 1. Cabecera */}
-          <header className="p-6 border-b border-[#e2d98f]/50">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#276749]">
-              Noticias del colegio
-            </p>
-            <h1 className="mt-1 text-2xl font-bold text-slate-900">
-              Noticias y Eventos
-            </h1>
-          </header>
+    <div className="landing-shell min-h-screen overflow-x-hidden">
+      <SiteHeader brandName={brandName} />
 
-          {/* 2. Filtros (Pegados a la cabecera) */}
-          <div className="p-2 bg-slate-50/50 border-b border-[#e2d98f]/50">
-            <NewsFilters
-              currentSort={sort}
+      <main>
+        <section id="inicio" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+          <div className="min-w-0">
+            <p className="section-kicker">Aroma Moments</p>
+            <h1 className="mt-4 max-w-xl font-display text-4xl leading-[0.95] sm:text-5xl lg:text-6xl">{setting(settings, 'heroTitle')}</h1>
+            <div className="gold-line mt-6" />
+            <p className="mt-6 max-w-xl text-base leading-7 text-[#6d6258] sm:text-lg">{setting(settings, 'heroText')}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/catalogo" className="btn-catalog">
+                Ver catálogo
+              </Link>
+            </div>
+            <p className="mt-6 text-sm text-[#6d6258]">
+              Atención directa: <strong className="text-[#1a1612]">{phoneDisplay}</strong>
+            </p>
+          </div>
+          <div className="relative">
+            <img
+              src={homeProducts[0]?.imagenUrl || '/brand/logo.jpg'}
+              alt={homeProducts[0]?.nombre || brandName}
+              className="mx-auto aspect-[4/5] w-full max-w-md rounded-[32px] object-cover shadow-[0_30px_80px_rgba(26,22,18,0.08)]"
             />
           </div>
+        </section>
 
-          {/* 3. Lista de Noticias */}
-          <div className="p-6">
-            {!('error' in newsDataEventos) && newsDataEventos.noticias.length > 0 ? (
-              <div className="flex flex-col">
-                <NewsList 
-                  noticias={newsDataEventos.noticias}
-                  page={newsDataEventos.page}
-                  totalPages={newsDataEventos.totalPages}
-                />
-
-                {/* 4. Paginación (Pegada al final de la lista) */}
-                <div className="mt-8 pt-6 border-t border-slate-100">
-                  <NewsPagination
-                    page={newsDataEventos.page}
-                    totalPages={newsDataEventos.totalPages}
-                    totalCount={newsDataEventos.total}
-                    categoria={categoria}
-                    tipo="EVENTO"
-                    from={from}
-                    to={to}
-                    sort={sort}
-                  />
-                </div>
+        <section className="border-y border-[#e4d5c4] bg-[#fffaf4]">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3 sm:px-6">
+            {[
+              ['Personalizados', 'Nombres, colores y empaque según tu celebración.'],
+              ['Hechos a mano', 'Piezas cuidadas para regalar y conservar el momento.'],
+              ['Pedido fácil', `Cotiza y confirma por WhatsApp al ${phoneDisplay}.`],
+            ].map(([title, text]) => (
+              <div key={title}>
+                <h2 className="font-display text-2xl">{title}</h2>
+                <p className="mt-2 text-sm leading-6 text-[#6d6258]">{text}</p>
               </div>
-            ) : (
-              <div className="py-10 text-center text-slate-500">
-                No se encontraron resultados.
-              </div>
-            )}
+            ))}
           </div>
-        </div>
+        </section>
+
+        <section id="catalogo" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="section-kicker">Colección principal</p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl">Piezas para regalar y celebrar</h2>
+              <p className="mt-3 max-w-2xl text-sm text-[#6d6258] sm:text-base">
+                Una selección de los detalles más pedidos. El catálogo completo, con aromas, tamaños y materiales, está en su propia página.
+              </p>
+            </div>
+            <Link href="/catalogo" className="btn-catalog shrink-0">
+              Ver catálogo completo
+            </Link>
+          </div>
+          <div className="mt-8">
+            <FeaturedProducts products={homeProducts} />
+          </div>
+        </section>
+
+        <section id="eventos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className="section-kicker">Eventos y empresas</p>
+              <h2 className="mt-3 font-display text-4xl">{setting(settings, 'aboutTitle')}</h2>
+              <p className="mt-4 leading-7 text-[#6d6258]">{setting(settings, 'aboutText')}</p>
+              <p className="mt-4 leading-7 text-[#6d6258]">{setting(settings, 'customOrdersText')}</p>
+            </div>
+            <div className="grid gap-4">
+              {[
+                ['Baby showers y bautizos', 'Recuerdos con nombre, fecha y paleta de color.'],
+                ['Matrimonios y grados', 'Detalles elegantes para mesas, invitados y anfitriones.'],
+                ['Regalos corporativos', setting(settings, 'minOrderEvents')],
+                ['Temporadas', 'Colecciones especiales como Navidad y fechas familiares.'],
+              ].map(([title, text]) => (
+                <div key={title} className="rounded-[24px] border border-[#e4d5c4] bg-[#fffdf9] p-5">
+                  <h3 className="font-display text-2xl">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#6d6258]">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="pedido" className="border-y border-[#e4d5c4] bg-[#fffaf4]">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <p className="section-kicker">Cómo pedir</p>
+            <h2 className="mt-3 font-display text-4xl">Tres pasos para confirmar tu detalle</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {[
+                ['1. Elige o describe', 'Mira el catálogo o cuéntanos la ocasión, cantidad y colores.'],
+                ['2. Cotiza por WhatsApp', `Escríbenos al ${phoneDisplay} y te confirmamos diseño, valor y tiempos.`],
+                ['3. Recibe tu pedido', setting(settings, 'shippingInfo')],
+              ].map(([title, text]) => (
+                <div key={title} className="rounded-[24px] border border-[#e4d5c4] bg-white p-6">
+                  <h3 className="font-display text-2xl">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#6d6258]">{text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <div className="rounded-[24px] border border-[#e4d5c4] bg-white p-6">
+                <h3 className="font-display text-2xl">Tiempos y materiales</h3>
+                <p className="mt-3 text-sm leading-6 text-[#6d6258]">{setting(settings, 'leadTime')}</p>
+                <p className="mt-3 text-sm leading-6 text-[#6d6258]">{setting(settings, 'materials')}</p>
+              </div>
+              <div className="rounded-[24px] border border-[#e4d5c4] bg-white p-6">
+                <h3 className="font-display text-2xl">Pago y cuidado</h3>
+                <p className="mt-3 text-sm leading-6 text-[#6d6258]">{setting(settings, 'paymentMethods')}</p>
+                <p className="mt-3 text-sm leading-6 text-[#6d6258]">{setting(settings, 'careInstructions')}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <p className="section-kicker">Preguntas frecuentes</p>
+          <h2 className="mt-3 font-display text-4xl">Lo que más nos consultan</h2>
+          <div className="mt-8 grid gap-4">
+            {[
+              ['¿Puedo personalizar un recuerdo?', setting(settings, 'customOrdersText')],
+              ['¿Hacen envíos?', setting(settings, 'shippingInfo')],
+              ['¿Con cuánto tiempo debo pedir?', setting(settings, 'leadTime')],
+              ['¿Cómo se cuida una vela aromática?', setting(settings, 'careInstructions')],
+            ].map(([question, answer]) => (
+              <details key={question} className="rounded-[24px] border border-[#e4d5c4] bg-[#fffdf9] p-5">
+                <summary className="cursor-pointer font-medium">{question}</summary>
+                <p className="mt-3 text-sm leading-6 text-[#6d6258]">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section id="contacto" className="bg-[#1a1612] text-[#fffaf4]">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
+            <div>
+              <p className="section-kicker text-[#d7bc97]">Contacto</p>
+              <h2 className="mt-3 font-display text-4xl">Hablemos de tu próximo detalle</h2>
+              <p className="mt-4 max-w-lg leading-7 text-[#d8cfc6]">{setting(settings, 'hours')}</p>
+            </div>
+            <div className="space-y-3 text-sm leading-7 text-[#d8cfc6]">
+              <p>
+                <strong className="text-white">Teléfono / WhatsApp:</strong> {phoneDisplay}
+              </p>
+              {setting(settings, 'email') ? (
+                <p>
+                  <strong className="text-white">Correo:</strong> {setting(settings, 'email')}
+                </p>
+              ) : null}
+              {setting(settings, 'city') ? (
+                <p>
+                  <strong className="text-white">Ciudad:</strong> {setting(settings, 'city')}
+                </p>
+              ) : null}
+              {setting(settings, 'address') ? (
+                <p>
+                  <strong className="text-white">Dirección:</strong> {setting(settings, 'address')}
+                </p>
+              ) : null}
+              {setting(settings, 'instagram') ? (
+                <p>
+                  <strong className="text-white">Instagram:</strong> {setting(settings, 'instagram')}
+                </p>
+              ) : null}
+              {setting(settings, 'facebook') ? (
+                <p>
+                  <strong className="text-white">Facebook:</strong> {setting(settings, 'facebook')}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter brandName={brandName} phoneDisplay={phoneDisplay} />
+
+      <a href={wa} target="_blank" rel="noopener noreferrer" className="whatsapp-float">
+        WhatsApp
+      </a>
     </div>
   );
 }

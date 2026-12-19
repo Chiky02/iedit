@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f8f1;
-  --foreground: #0f172a;
-  --primary: #276749;
-  --secondary: #d9c256;
-  --surface: #ffffff;
-  --muted: #475569;
+  --background: #f6f0e8;
+  --foreground: #1a1612;
+  --cream: #f6f0e8;
+  --ivory: #fffaf4;
+  --ink: #1a1612;
+  --muted: #6d6258;
+  --gold: #b8956a;
+  --gold-deep: #8c6d45;
+  --line: #e4d5c4;
+  --card: #fffdf9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: radial-gradient(circle at top left, rgba(210, 241, 215, 0.35), transparent 38%),
-    var(--background);
-  color: var(--foreground);
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
 }
 
 button,
@@ -31,5 +51,126 @@ textarea {
 }
 
 ::selection {
-  background: rgba(39, 103, 73, 0.2);
+  background: rgba(184, 149, 106, 0.28);
+}
+
+.landing-shell {
+  background:
+    radial-gradient(circle at top, rgba(184, 149, 106, 0.12), transparent 32%),
+    var(--cream);
+}
+
+.gold-line {
+  width: 72px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fffaf4;
+  padding: 0.9rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #2b241e;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.9rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-catalog {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid #d7bc97;
+  background: linear-gradient(135deg, #d4b483 0%, #b8956a 48%, #8c6d45 100%);
+  color: #1a1612;
+  padding: 1.05rem 1.85rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(140, 109, 69, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-catalog:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(140, 109, 69, 0.5);
+  filter: brightness(1.05);
+}
+
+.section-kicker {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  background: #1f8f4e;
+  color: white;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(26, 22, 18, 0.18);
+}
+
+.admin-shell {
+  background: #f7f1ea;
+  color: var(--ink);
+}
+
+.admin-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 1.5rem;
+}
+
+.admin-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid #d9cbbd;
+  background: #fff;
+  padding: 0.8rem 1rem;
+  color: var(--ink);
+}
+
+.admin-input:focus {
+  outline: 2px solid rgba(184, 149, 106, 0.35);
+  border-color: var(--gold);
 }

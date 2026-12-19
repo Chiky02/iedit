@@ -26,7 +26,7 @@ export function FormularioLogin() {
         router.push('/admin');
         router.refresh();
       }
-    } catch (err) {
+    } catch {
       setError('Error al iniciar sesión');
     } finally {
       setLoading(false);
@@ -34,58 +34,30 @@ export function FormularioLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f8f1] py-12 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-md rounded-[32px] border border-[#dfe9db] bg-white p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-[#f6f0e8] px-4 py-12">
+      <div className="w-full max-w-md rounded-[32px] border border-[#e4d5c4] bg-[#fffdf9] p-8">
         <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#276749]">Ingreso administrador</p>
-          <h2 className="mt-4 text-3xl font-bold text-slate-900">Accede al panel privado</h2>
-          <p className="mt-2 text-sm text-slate-600">Solo cuentas administrativas pueden gestionar noticias, roles y sugerencias.</p>
+          <img src="/brand/logo.jpg" alt="Aroma Moments" className="mx-auto h-20 w-20 rounded-full object-cover" />
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.32em] text-[#8c6d45]">Aroma Moments</p>
+          <h1 className="mt-3 font-display text-4xl">Ingreso administrador</h1>
+          <p className="mt-2 text-sm text-[#6d6258]">Gestiona catálogo, imágenes, contacto y permisos.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-          {error && (
-            <div className="rounded-3xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
-              {error}
-            </div>
-          )}
-
-          <div className="space-y-4">
-            <div>
-              <label htmlFor="email" className="text-sm font-medium text-slate-700">
-                Correo electrónico
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-400 focus:outline-none"
-                placeholder="admin@colegio.com"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="password" className="text-sm font-medium text-slate-700">
-                Contraseña
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                className="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-400 focus:outline-none"
-                placeholder="Contraseña"
-              />
-            </div>
+        <form method="post" onSubmit={handleSubmit} className="mt-8 space-y-5">
+          {error ? <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</div> : null}
+          <div>
+            <label htmlFor="email" className="text-sm font-medium">
+              Correo electrónico
+            </label>
+            <input id="email" name="email" type="email" required className="admin-input mt-2" placeholder="admin@aromamoments.com" />
           </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-3xl bg-[#276749] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1f4f37] disabled:cursor-not-allowed disabled:bg-slate-400"
-          >
+          <div>
+            <label htmlFor="password" className="text-sm font-medium">
+              Contraseña
+            </label>
+            <input id="password" name="password" type="password" required className="admin-input mt-2" />
+          </div>
+          <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-60">
             {loading ? 'Enviando...' : 'Iniciar sesión'}
           </button>
         </form>

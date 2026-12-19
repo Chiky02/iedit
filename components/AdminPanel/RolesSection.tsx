@@ -66,7 +66,7 @@ export function RolesSection({ roles, permissions, isPending, onSubmit, onDelete
   return (
     <section className="rounded-3xl border border-[#dfe9db] bg-white p-6 shadow-sm">
       <h2 className="text-xl font-semibold text-slate-900">Roles</h2>
-      <p className="mt-2 text-sm text-slate-600">Define permisos en estilo CRUD para usuarios y noticias.</p>
+      <p className="mt-2 text-sm text-slate-600">Define permisos para catálogo, contenido, contacto, usuarios y roles.</p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>

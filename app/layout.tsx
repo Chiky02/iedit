@@ -1,23 +1,23 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Outfit } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const display = Cormorant_Garamond({
+  variable: '--font-display',
   subsets: ['latin'],
+  weight: ['500', '600', '700'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const sans = Outfit({
+  variable: '--font-sans',
   subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: 'Buzón IEDIT',
-  description: 'Aplicación de noticias, roles y buzón de sugerencias para IEDIT',
+  title: 'Aroma Moments | Velas aromáticas y recuerdos',
+  description:
+    'Velas aromáticas, recuerdos personalizados y detalles para eventos. Pedidos por WhatsApp al 300 2834099.',
 };
-
-import { Footer } from '@/components/Footer';
 
 export default function RootLayout({
   children,
@@ -25,14 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+    <html lang="es" className={`${display.variable} ${sans.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

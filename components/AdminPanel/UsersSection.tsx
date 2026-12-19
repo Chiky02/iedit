@@ -203,7 +203,7 @@ export function UsersSection({ users, roles, isPending, onSubmit, onDelete, onEd
               <div>
                 <div className="flex items-center gap-2">
                   <p className="font-semibold text-slate-900">{user.nombre}</p>
-                  {(user.email === 'admin@colegio.com' || user.role.nombre === 'admin') && (
+                  {(user.email === 'admin@aromamoments.com' || user.role.nombre === 'admin') && (
                     <span className="rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-800">
                       Sistema
                     </span>
@@ -218,9 +218,9 @@ export function UsersSection({ users, roles, isPending, onSubmit, onDelete, onEd
                 <button
                   type="button"
                   onClick={() => handleEdit(user)}
-                  disabled={user.email === 'admin@colegio.com'}
+                  disabled={user.email === 'admin@aromamoments.com'}
                   className={`rounded-2xl border px-4 py-2 text-sm font-semibold transition ${
-                    user.email === 'admin@colegio.com'
+                    user.email === 'admin@aromamoments.com'
                       ? 'cursor-not-allowed border-slate-300 bg-slate-100 text-slate-400'
                       : 'border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-50'
                   }`}
@@ -230,9 +230,9 @@ export function UsersSection({ users, roles, isPending, onSubmit, onDelete, onEd
                 <button
                   type="button"
                   onClick={() => onDelete(user.id)}
-                  disabled={user.email === 'admin@colegio.com' || user.role.nombre === 'admin'}
+                  disabled={user.email === 'admin@aromamoments.com' || user.role.nombre === 'admin'}
                   className={`rounded-2xl border px-4 py-2 text-sm font-semibold transition ${
-                    user.email === 'admin@colegio.com' || user.role.nombre === 'admin'
+                    user.email === 'admin@aromamoments.com' || user.role.nombre === 'admin'
                       ? 'cursor-not-allowed border-slate-300 bg-slate-100 text-slate-400'
                       : 'border-rose-600 bg-white text-rose-700 hover:bg-rose-50'
                   }`}
