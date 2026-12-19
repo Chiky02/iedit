@@ -174,3 +174,52 @@ textarea {
   outline: 2px solid rgba(184, 149, 106, 0.35);
   border-color: var(--gold);
 }
+
+.admin-file {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 2px dashed #b8956a;
+  border-radius: 1rem;
+  background: #fffaf4;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.admin-file:hover {
+  border-color: #8c6d45;
+  background: #fff6ea;
+}
+
+.admin-file:focus {
+  outline: 2px solid rgba(184, 149, 106, 0.35);
+  border-color: #8c6d45;
+}
+
+.admin-file::file-selector-button,
+.admin-file::-webkit-file-upload-button {
+  margin-right: 1rem;
+  border: 1px solid #d7bc97;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4b483 0%, #b8956a 48%, #8c6d45 100%);
+  color: #1a1612;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(140, 109, 69, 0.32);
+}
+
+.admin-file:hover::file-selector-button,
+.admin-file:hover::-webkit-file-upload-button {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(140, 109, 69, 0.42);
+}
+
+.admin-file:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}

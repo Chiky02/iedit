@@ -259,6 +259,10 @@ export function CatalogSection({
           className="mt-6 grid gap-4 md:grid-cols-2"
           onSubmit={(event) => {
             event.preventDefault();
+            if (!form.imagenUrl) {
+              setError('Selecciona una imagen para el producto');
+              return;
+            }
             void onSubmit(form).then((ok) => {
               if (ok) backToList();
             });
@@ -321,25 +325,31 @@ export function CatalogSection({
               onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
             />
           </label>
-          <label className="text-sm md:col-span-2">
+          <div className="text-sm md:col-span-2">
             Imagen
-            <input className="admin-input mt-2" value={form.imagenUrl} onChange={(e) => setForm({ ...form, imagenUrl: e.target.value })} required />
             {canUpload ? (
               <input
-                className="mt-3 block text-sm"
+                className="admin-file"
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                disabled={uploading}
                 onChange={(event) => {
                   const file = event.target.files?.[0];
                   if (file) void uploadFile(file);
                 }}
               />
-            ) : null}
+            ) : (
+              <p className="mt-2 text-xs text-[#6d6258]">No tienes permiso para subir imágenes.</p>
+            )}
             <span className="mt-2 block text-xs text-[#6d6258]">
-              {uploading ? 'Subiendo imagen al almacenamiento...' : 'Puedes pegar una ruta o subir un archivo. Se guarda en la base de storage.'}
+              {uploading
+                ? 'Subiendo imagen...'
+                : form.imagenUrl
+                  ? 'Puedes seleccionar otro archivo para reemplazar la imagen actual.'
+                  : 'Selecciona un archivo JPG, PNG, WEBP o GIF.'}
             </span>
             {form.imagenUrl ? <img src={form.imagenUrl} alt="" className="mt-3 h-40 rounded-2xl object-cover" /> : null}
-          </label>
+          </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={form.destacado} onChange={(e) => setForm({ ...form, destacado: e.target.checked })} />
             Destacado en la landing
