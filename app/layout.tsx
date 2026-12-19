@@ -16,7 +16,7 @@ const sans = Outfit({
 export const metadata: Metadata = {
   title: 'Aroma Moments | Velas aromáticas y recuerdos',
   description:
-    'Velas aromáticas, recuerdos personalizados y detalles para eventos. Pedidos por WhatsApp al 300 2834099.',
+    'Velas aromáticas, recuerdos personalizados y detalles para eventos.',
 };
 
 export default function RootLayout({

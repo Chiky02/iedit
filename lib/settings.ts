@@ -30,7 +30,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   careInstructions:
     'Enciende la vela sobre una superficie estable, recorta la mecha antes de cada uso y nunca la dejes sin supervisión.',
   seoDescription:
-    'Aroma Moments: velas aromáticas, recuerdos personalizados y detalles para eventos. Pedidos por WhatsApp al 300 2834099.',
+    'Aroma Moments: velas aromáticas, recuerdos personalizados y detalles para eventos.',
 };
 
 export async function getSettingsMap(): Promise<SettingsMap> {
