@@ -29,7 +29,7 @@ export default async function CatalogPage() {
 
   return (
     <div className="landing-shell min-h-screen overflow-x-hidden">
-      <SiteHeader brandName={brandName} whatsappHref={wa} />
+      <SiteHeader brandName={brandName} />
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="section-kicker">Catálogo completo</p>
         <h1 className="mt-3 font-display text-4xl sm:text-5xl">Todas las piezas</h1>
