@@ -8,6 +8,7 @@ type Props = {
 };
 
 const links = [
+  { href: '/#catalogo', label: 'Catálogo' },
   { href: '/#eventos', label: 'Eventos' },
   { href: '/#pedido', label: 'Cómo pedir' },
   { href: '/#contacto', label: 'Contacto' },
@@ -33,15 +34,9 @@ export function SiteHeader({ brandName }: Props) {
               {link.label}
             </Link>
           ))}
-          <Link href="/catalogo" className="btn-catalog px-5 py-2.5 text-sm">
-            Ver catálogo
-          </Link>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <Link href="/catalogo" className="btn-catalog px-3 py-2 text-xs">
-            Ver catálogo
-          </Link>
           <button
             type="button"
             className="shrink-0 rounded-full border border-[#e4d5c4] px-3 py-2 text-sm"
@@ -56,9 +51,6 @@ export function SiteHeader({ brandName }: Props) {
       {open ? (
         <div className="border-t border-[#e4d5c4] px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
-            <Link href="/catalogo" onClick={() => setOpen(false)} className="text-sm">
-              Catálogo
-            </Link>
             {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="text-sm">
                 {link.label}
