@@ -203,15 +203,15 @@ export function CatalogSection({
 
   if (mode === 'view' && viewing) {
     return (
-      <section className="admin-card p-6">
-        <button type="button" className="btn-ghost mb-6" onClick={backToList}>
+      <section className="admin-card p-4 sm:p-6">
+        <button type="button" className="btn-ghost mb-6 w-full sm:w-auto" onClick={backToList}>
           Volver a la lista
         </button>
         <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
           <img src={viewing.imagenUrl} alt={viewing.nombre} className="aspect-square w-full rounded-3xl object-cover" />
-          <div>
+          <div className="min-w-0">
             <p className="text-xs uppercase tracking-[0.18em] text-[#8c6d45]">{viewing.categoryName || 'Sin categoría'}</p>
-            <h2 className="mt-2 font-display text-4xl">{viewing.nombre}</h2>
+            <h2 className="mt-2 break-words font-display text-3xl sm:text-4xl">{viewing.nombre}</h2>
             <p className="mt-3 text-sm leading-6 text-[#6d6258]">{viewing.descripcion}</p>
             <dl className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
@@ -230,14 +230,14 @@ export function CatalogSection({
                 </div>
               ))}
             </dl>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {canUpdate ? (
-                <button type="button" className="btn-primary" onClick={() => openEdit(viewing)}>
+                <button type="button" className="btn-primary w-full sm:w-auto" onClick={() => openEdit(viewing)}>
                   Editar
                 </button>
               ) : null}
               {canUpdate ? (
-                <button type="button" className="btn-ghost" onClick={() => onToggleVisibility(viewing.id)}>
+                <button type="button" className="btn-ghost w-full sm:w-auto" onClick={() => onToggleVisibility(viewing.id)}>
                   {viewing.visible ? 'Desactivar' : 'Activar'}
                 </button>
               ) : null}
@@ -250,13 +250,13 @@ export function CatalogSection({
 
   if (mode === 'form') {
     return (
-      <section className="admin-card p-4 sm:p-6">
+      <section className="admin-card w-full p-4 sm:p-6">
         <button type="button" className="btn-ghost mb-6 w-full sm:w-auto" onClick={backToList}>
           Volver a la lista
         </button>
         <h2 className="font-display text-2xl sm:text-3xl">{form.id ? 'Editar producto' : 'Nuevo producto'}</h2>
         <form
-          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+          className="mt-6 grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2"
           onSubmit={(event) => {
             event.preventDefault();
             if (!form.imagenUrl) {
@@ -373,8 +373,8 @@ export function CatalogSection({
   }
 
   return (
-    <div className="space-y-6">
-      <section className="admin-card p-4 sm:p-6">
+    <div className="min-w-0 max-w-full space-y-6">
+      <section className="admin-card w-full p-4 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <h2 className="font-display text-2xl sm:text-3xl">Catálogo</h2>
@@ -423,16 +423,16 @@ export function CatalogSection({
               placeholder="Ej. Recuerdos corporativos"
               required
             />
-            <button className="btn-primary" type="submit" disabled={isPending}>
+            <button className="btn-primary w-full sm:w-auto" type="submit" disabled={isPending}>
               Guardar categoría
             </button>
-            <button className="btn-ghost" type="button" onClick={() => setShowCategoryForm(false)}>
+            <button className="btn-ghost w-full sm:w-auto" type="button" onClick={() => setShowCategoryForm(false)}>
               Cancelar
             </button>
           </form>
         ) : null}
 
-        <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-4">
           <input
             className="admin-input"
             value={search}
@@ -483,7 +483,51 @@ export function CatalogSection({
           </select>
         </div>
 
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 space-y-3 md:hidden">
+          {pageItems.length === 0 ? (
+            <p className="rounded-3xl bg-[#f6f0e8] px-4 py-6 text-sm text-[#6d6258]">
+              No hay productos que coincidan con la búsqueda o los filtros.
+            </p>
+          ) : (
+            pageItems.map((product) => (
+              <article key={product.id} className="rounded-3xl border border-[#e4d5c4] bg-[#fffaf4] p-4">
+                <div className="flex items-start gap-3">
+                  <img src={product.imagenUrl} alt="" className="h-16 w-16 shrink-0 rounded-2xl object-cover" />
+                  <div className="min-w-0">
+                    <p className="break-words font-medium">{product.nombre}</p>
+                    <p className="mt-1 text-xs text-[#6d6258]">{product.precioTexto || 'Cotizar por WhatsApp'}</p>
+                    <p className="mt-1 text-xs text-[#6d6258]">{product.categoryName || 'Sin categoría'}</p>
+                    <p className="mt-1 text-xs text-[#8c6d45]">
+                      {product.visible ? 'Visible' : 'Desactivado'} · {product.destacado ? 'Destacado' : 'Normal'}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button type="button" className="btn-ghost px-3 py-2 text-xs" onClick={() => openView(product)}>
+                    Ver
+                  </button>
+                  {canUpdate ? (
+                    <button type="button" className="btn-ghost px-3 py-2 text-xs" onClick={() => openEdit(product)}>
+                      Editar
+                    </button>
+                  ) : null}
+                  {canUpdate ? (
+                    <button type="button" className="btn-ghost px-3 py-2 text-xs" onClick={() => onToggleVisibility(product.id)}>
+                      {product.visible ? 'Desactivar' : 'Activar'}
+                    </button>
+                  ) : null}
+                  {canDelete ? (
+                    <button type="button" className="btn-ghost px-3 py-2 text-xs" onClick={() => onDelete(product.id)}>
+                      Borrar
+                    </button>
+                  ) : null}
+                </div>
+              </article>
+            ))
+          )}
+        </div>
+
+        <div className="mt-6 hidden max-w-full overflow-x-auto md:block">
           <table className="min-w-full text-left text-sm">
             <thead>
               <tr className="border-b border-[#e4d5c4] text-xs uppercase tracking-[0.16em] text-[#8c6d45]">

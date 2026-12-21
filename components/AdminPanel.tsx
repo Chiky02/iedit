@@ -104,13 +104,13 @@ export function AdminPanel({
   };
 
   return (
-    <div className="admin-shell flex min-h-screen">
+    <div className="admin-shell flex min-h-screen overflow-x-hidden">
       <AdminSidebar activeSection={activeSection} onSectionChange={handleSectionChange} allowedSections={availableSections} />
-      <div className="flex-1 lg:ml-64">
-        <main className="min-w-0 p-4 pt-20 lg:p-8">
-          <div className="admin-card mb-8 p-6 lg:p-8">
+      <div className="min-w-0 flex-1 lg:ml-64">
+        <main className="min-w-0 max-w-full p-4 pt-20 lg:p-8">
+          <div className="admin-card mb-8 p-4 sm:p-6 lg:p-8">
             <p className="section-kicker">Panel administrativo</p>
-            <h1 className="mt-2 font-display text-4xl">Hola, {currentUserName}</h1>
+            <h1 className="mt-2 font-display text-3xl sm:text-4xl">Hola, {currentUserName}</h1>
             <p className="mt-2 max-w-2xl text-sm text-[#6d6258]">
               Sube imágenes al catálogo, importa productos, edita el WhatsApp y administra roles con permisos.
             </p>

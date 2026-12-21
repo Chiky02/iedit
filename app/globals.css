@@ -156,6 +156,8 @@ textarea {
 }
 
 .admin-card {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 1.5rem;
