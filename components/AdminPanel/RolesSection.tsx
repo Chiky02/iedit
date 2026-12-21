@@ -14,6 +14,30 @@ type Permission = {
   descripcion: string | null;
 };
 
+const PERMISSION_LABELS: Record<string, string> = {
+  'catalogo:create': 'Crear productos del catálogo',
+  'catalogo:read': 'Ver catálogo administrativo',
+  'catalogo:update': 'Editar productos del catálogo',
+  'catalogo:delete': 'Eliminar productos del catálogo',
+  'catalogo:import': 'Importar productos e imágenes de forma masiva',
+  'contenido:read': 'Ver textos de la landing',
+  'contenido:update': 'Editar textos de la landing',
+  'contacto:update': 'Editar WhatsApp y datos de contacto',
+  'media:upload': 'Subir imágenes al almacenamiento',
+  'usuarios:create': 'Crear usuarios',
+  'usuarios:read': 'Ver usuarios',
+  'usuarios:update': 'Editar usuarios',
+  'usuarios:delete': 'Eliminar usuarios',
+  'roles:create': 'Crear roles',
+  'roles:read': 'Ver roles',
+  'roles:update': 'Editar roles',
+  'roles:delete': 'Eliminar roles',
+};
+
+function permissionLabel(permission: Permission) {
+  return PERMISSION_LABELS[permission.slug] || permission.descripcion?.trim() || permission.slug;
+}
+
 interface RolesSectionProps {
   roles: Role[];
   permissions: Permission[];
@@ -105,7 +129,7 @@ export function RolesSection({ roles, permissions, isPending, onSubmit, onDelete
                   }}
                   className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                 />
-                {permission.slug}
+                {permissionLabel(permission)}
               </label>
             ))}
           </div>
@@ -152,7 +176,7 @@ export function RolesSection({ roles, permissions, isPending, onSubmit, onDelete
               <option value="all">Todos los permisos</option>
               {permissions.map((permission) => (
                 <option key={permission.slug} value={permission.slug}>
-                  {permission.slug}
+                  {permissionLabel(permission)}
                 </option>
               ))}
             </select>
@@ -177,6 +201,18 @@ export function RolesSection({ roles, permissions, isPending, onSubmit, onDelete
                 <p className="text-xs text-slate-500">
                   {role.permissions.length} permiso{role.permissions.length !== 1 ? 's' : ''}
                 </p>
+                {role.permissions.length > 0 ? (
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {role.permissions.map((item) => (
+                      <li
+                        key={item.permission.slug}
+                        className="rounded-full bg-white px-3 py-1 text-xs text-slate-700"
+                      >
+                        {permissionLabel(item.permission)}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
