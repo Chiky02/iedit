@@ -107,7 +107,7 @@ export function AdminPanel({
     <div className="admin-shell flex min-h-screen">
       <AdminSidebar activeSection={activeSection} onSectionChange={handleSectionChange} allowedSections={availableSections} />
       <div className="flex-1 lg:ml-64">
-        <main className="p-4 lg:p-8">
+        <main className="min-w-0 p-4 pt-20 lg:p-8">
           <div className="admin-card mb-8 p-6 lg:p-8">
             <p className="section-kicker">Panel administrativo</p>
             <h1 className="mt-2 font-display text-4xl">Hola, {currentUserName}</h1>

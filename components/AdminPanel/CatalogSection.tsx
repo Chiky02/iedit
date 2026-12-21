@@ -250,13 +250,13 @@ export function CatalogSection({
 
   if (mode === 'form') {
     return (
-      <section className="admin-card p-6">
-        <button type="button" className="btn-ghost mb-6" onClick={backToList}>
+      <section className="admin-card p-4 sm:p-6">
+        <button type="button" className="btn-ghost mb-6 w-full sm:w-auto" onClick={backToList}>
           Volver a la lista
         </button>
-        <h2 className="font-display text-3xl">{form.id ? 'Editar producto' : 'Nuevo producto'}</h2>
+        <h2 className="font-display text-2xl sm:text-3xl">{form.id ? 'Editar producto' : 'Nuevo producto'}</h2>
         <form
-          className="mt-6 grid gap-4 md:grid-cols-2"
+          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
           onSubmit={(event) => {
             event.preventDefault();
             if (!form.imagenUrl) {
@@ -268,11 +268,11 @@ export function CatalogSection({
             });
           }}
         >
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Nombre
             <input className="admin-input mt-2" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Categoría
             <select className="admin-input mt-2" value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })}>
               <option value="">Sin categoría</option>
@@ -283,7 +283,7 @@ export function CatalogSection({
               ))}
             </select>
           </label>
-          <label className="text-sm md:col-span-2">
+          <label className="min-w-0 text-sm md:col-span-2">
             Descripción
             <textarea
               className="admin-input mt-2 min-h-28"
@@ -292,31 +292,31 @@ export function CatalogSection({
               required
             />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Precio numérico
             <input className="admin-input mt-2" value={form.precio} onChange={(e) => setForm({ ...form, precio: e.target.value })} placeholder="25000" />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Precio visible
             <input className="admin-input mt-2" value={form.precioTexto} onChange={(e) => setForm({ ...form, precioTexto: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Aroma
             <input className="admin-input mt-2" value={form.aroma} onChange={(e) => setForm({ ...form, aroma: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Ocasión
             <input className="admin-input mt-2" value={form.ocasion} onChange={(e) => setForm({ ...form, ocasion: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Tamaño
             <input className="admin-input mt-2" value={form.tamano} onChange={(e) => setForm({ ...form, tamano: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Material
             <input className="admin-input mt-2" value={form.material} onChange={(e) => setForm({ ...form, material: e.target.value })} />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 text-sm">
             Orden
             <input
               className="admin-input mt-2"
@@ -325,7 +325,7 @@ export function CatalogSection({
               onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
             />
           </label>
-          <div className="text-sm md:col-span-2">
+          <div className="min-w-0 text-sm md:col-span-2">
             Imagen
             {canUpload ? (
               <input
@@ -348,22 +348,22 @@ export function CatalogSection({
                   ? 'Puedes seleccionar otro archivo para reemplazar la imagen actual.'
                   : 'Selecciona un archivo JPG, PNG, WEBP o GIF.'}
             </span>
-            {form.imagenUrl ? <img src={form.imagenUrl} alt="" className="mt-3 h-40 rounded-2xl object-cover" /> : null}
+            {form.imagenUrl ? <img src={form.imagenUrl} alt="" className="mt-3 h-40 w-full max-w-xs rounded-2xl object-cover" /> : null}
           </div>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex min-w-0 items-center gap-2 text-sm">
             <input type="checkbox" checked={form.destacado} onChange={(e) => setForm({ ...form, destacado: e.target.checked })} />
             Destacado en la landing
           </label>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex min-w-0 items-center gap-2 text-sm">
             <input type="checkbox" checked={form.visible} onChange={(e) => setForm({ ...form, visible: e.target.checked })} />
             Visible en el catálogo
           </label>
-          {error ? <p className="md:col-span-2 text-sm text-rose-700">{error}</p> : null}
-          <div className="flex flex-wrap gap-3 md:col-span-2">
-            <button type="button" className="btn-ghost" onClick={backToList}>
+          {error ? <p className="text-sm text-rose-700 md:col-span-2">{error}</p> : null}
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap md:col-span-2">
+            <button type="button" className="btn-ghost w-full sm:w-auto" onClick={backToList}>
               Cancelar
             </button>
-            <button type="submit" disabled={isPending || uploading} className="btn-primary">
+            <button type="submit" disabled={isPending || uploading} className="btn-primary w-full sm:w-auto">
               {form.id ? 'Actualizar producto' : 'Crear producto'}
             </button>
           </div>
@@ -374,19 +374,19 @@ export function CatalogSection({
 
   return (
     <div className="space-y-6">
-      <section className="admin-card p-6">
+      <section className="admin-card p-4 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h2 className="font-display text-3xl">Catálogo</h2>
+          <div className="min-w-0">
+            <h2 className="font-display text-2xl sm:text-3xl">Catálogo</h2>
             <p className="mt-2 text-sm text-[#6d6258]">Lista de productos con búsqueda, filtros y acciones de consulta, edición y estado.</p>
           </div>
           {canCreate ? (
-            <div className="relative">
-              <button type="button" className="btn-primary" onClick={() => setCreateMenuOpen((value) => !value)}>
+            <div className="relative w-full lg:w-auto">
+              <button type="button" className="btn-primary w-full lg:w-auto" onClick={() => setCreateMenuOpen((value) => !value)}>
                 Crear
               </button>
               {createMenuOpen ? (
-                <div className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border border-[#e4d5c4] bg-white shadow-lg">
+                <div className="absolute left-0 z-20 mt-2 w-full overflow-hidden rounded-2xl border border-[#e4d5c4] bg-white shadow-lg lg:left-auto lg:right-0 lg:w-56">
                   <button type="button" className="block w-full px-4 py-3 text-left text-sm hover:bg-[#f6f0e8]" onClick={openCreate}>
                     Nuevo producto
                   </button>
