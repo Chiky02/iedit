@@ -31,11 +31,18 @@ export default async function CatalogPage() {
     <div className="landing-shell min-h-screen overflow-x-hidden">
       <SiteHeader brandName={brandName} />
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="section-kicker">Catálogo completo</p>
-        <h1 className="mt-3 font-display text-4xl sm:text-5xl">Todas las piezas</h1>
-        <p className="mt-3 max-w-2xl text-[#6d6258]">
-          Revisa cada diseño con su aroma, ocasión, tamaño y material. Si quieres una versión personalizada, escríbenos por WhatsApp.
-        </p>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="section-kicker">Catálogo completo</p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl">Todas las piezas</h1>
+            <p className="mt-3 max-w-2xl text-[#6d6258]">
+              Revisa cada diseño con su aroma, ocasión, tamaño y material. Si quieres una versión personalizada, escríbenos por WhatsApp.
+            </p>
+          </div>
+          <a href="/api/catalogo/pdf" className="btn-catalog shrink-0">
+            Descargar catálogo PDF
+          </a>
+        </div>
         <div className="mt-10">
           <CatalogGrid
             products={products.map(mapCatalogProduct)}

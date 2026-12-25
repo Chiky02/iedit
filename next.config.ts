@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
-  serverExternalPackages: ['exceljs'],
+  serverExternalPackages: ['exceljs', 'pdfkit', 'sharp'],
+  outputFileTracingIncludes: {
+    '/api/catalogo/pdf': ['./assets/fonts/**/*', './public/brand/logo.jpg', './public/catalog/**/*'],
+  },
 };
 
 export default nextConfig;

@@ -76,9 +76,14 @@ export default async function HomePage() {
                 Una selección de los detalles más pedidos. El catálogo completo, con aromas, tamaños y materiales, está en su propia página.
               </p>
             </div>
-            <Link href="/catalogo" className="btn-catalog shrink-0">
-              Ver catálogo completo
-            </Link>
+            <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+              <Link href="/catalogo" className="btn-catalog">
+                Ver catálogo completo
+              </Link>
+              <a href="/api/catalogo/pdf" className="btn-ghost px-5 py-2.5 text-sm">
+                Descargar catálogo PDF
+              </a>
+            </div>
           </div>
           <div className="mt-8">
             <FeaturedProducts products={homeProducts} />
